@@ -1,10 +1,8 @@
 <?php
 
-require('./propertyConstant.php'); 
-
-use Pbo\Marketplace\produk; 
-
-$produk = new produk(); 
+require_once('./jasa.php');
+use Pbo\Marketplace\jasa;
+$produk = new jasa();
 
 $produk->setKode("P001")
        ->setNama("Laptop")

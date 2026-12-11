@@ -1,10 +1,15 @@
 <?php
 
-require('./jasa.php'); 
+require_once('./jasa.php');
+require_once('./virtualAccount.php');
+require_once('./qris.php');
 
-use Pbo\Marketplace\jasa; 
+use Pbo\Marketplace\jasa;
+use Pbo\Marketplace\virtualAccount;
+use Pbo\Marketplace\qris;
 
 $produk = new jasa(); 
+
 
 $produk->setKode("P001")
        ->setNama("Laptop")
@@ -32,4 +37,6 @@ echo "total harga setelah : RP". $produk->total();
 echo "<br/>";
 echo "<br/>";
 
-echo "metode pembayaran : ". $produk->payment('qris');
+echo "metode pembayaran : ". $produk->payment(new virtualAccount());
+echo "<br/>";
+echo "metode pembayaran : ". $produk->payment(new qris());
